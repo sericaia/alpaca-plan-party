@@ -29,24 +29,19 @@ export function Room({ ws }: RoomProps) {
   const currentTicket = roomState.currentTicket;
 
   const copyLink = () => {
-    const url = `${window.location.origin}?room=${roomId}`;
-    navigator.clipboard.writeText(url);
-    toast.success("Room link copied!");
+    navigator.clipboard.writeText(window.location.origin);
+    toast.success("Invite link copied!");
   };
 
   return (
     <div className="min-h-screen bg-background flex">
       {/* Sidebar */}
       <aside className="w-72 border-r border-border p-4 flex flex-col gap-4 bg-sidebar shrink-0">
-        <div className="flex items-center gap-2">
-          <span className="text-2xl">🦙</span>
-          <h1 className="font-display font-bold text-lg text-foreground">Alpaca Poker</h1>
-        </div>
-
-        <div className="flex items-center gap-2">
-          <code className="text-xs bg-secondary px-2 py-1 rounded font-mono text-secondary-foreground flex-1 truncate">
-            Room: {roomId}
-          </code>
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <span className="text-2xl">🦙</span>
+            <h1 className="font-display font-bold text-lg text-foreground">Alpaca Poker</h1>
+          </div>
           <Button variant="ghost" size="icon" className="h-7 w-7" onClick={copyLink}>
             <Copy className="w-3.5 h-3.5" />
           </Button>

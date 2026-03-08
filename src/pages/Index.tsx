@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useWebSocket } from "@/lib/websocket";
 import { Room } from "@/components/Room";
 import { Button } from "@/components/ui/button";
@@ -7,23 +7,14 @@ import { Input } from "@/components/ui/input";
 const Index = () => {
   const ws = useWebSocket();
   const [name, setName] = useState("");
-  const [joinRoomId, setJoinRoomId] = useState("");
   const [joined, setJoined] = useState(false);
-
-  // Auto-detect room from URL
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const room = params.get("room");
-    if (room) setJoinRoomId(room);
-  }, []);
 
   const handleJoin = () => {
     if (!name.trim()) return;
-    ws.joinRoom(joinRoomId || "", name.trim());
+    ws.joinRoom(name.trim());
     setJoined(true);
   };
 
-  // Once joined and we have room state, show the room
   if (joined && ws.roomState) {
     return <Room ws={ws} />;
   }
@@ -48,18 +39,8 @@ const Index = () => {
             />
           </div>
 
-          <div>
-            <label className="text-sm font-semibold text-foreground mb-1.5 block">Room code (optional)</label>
-            <Input
-              placeholder="Leave empty to create a new room"
-              value={joinRoomId}
-              onChange={(e) => setJoinRoomId(e.target.value)}
-              onKeyDown={(e) => e.key === "Enter" && handleJoin()}
-            />
-          </div>
-
           <Button onClick={handleJoin} disabled={!name.trim() || !ws.connected} className="w-full font-display text-lg h-12">
-            {joinRoomId ? "Join Room" : "Create Room"}
+            Join Session
           </Button>
 
           {!ws.connected && (

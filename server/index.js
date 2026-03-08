@@ -82,7 +82,7 @@ wss.on("connection", (ws) => {
 
     switch (msg.type) {
       case "join": {
-        const roomId = msg.roomId || uuidv4().slice(0, 6);
+        const roomId = "alpaca";
         if (!rooms.has(roomId)) {
           rooms.set(roomId, createRoom(roomId));
         }
@@ -95,7 +95,6 @@ wss.on("connection", (ws) => {
           ws,
         });
 
-        // First person becomes host
         if (room.hostId === null) {
           room.hostId = playerId;
         }
