@@ -1,5 +1,6 @@
 const { WebSocketServer } = require("ws");
-const { v4: uuidv4 } = require("uuid");
+const { randomUUID } = require("crypto");
+const uuidv4 = randomUUID;
 
 const PORT = process.env.PORT || 3001;
 const wss = new WebSocketServer({ port: PORT });
