@@ -1,5 +1,7 @@
 # 🦙 Alpaca Planning Poker
 
+> ⚠️ **Disclaimer:** This project was fully vibe-coded and the code has not been reviewed. It is meant solely for use during refinement sessions — use at your own risk!
+
 A real-time planning poker app with an alpaca theme. Run it locally and share with your team via ngrok.
 
 ## Quick Start
