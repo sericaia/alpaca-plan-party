@@ -29,9 +29,8 @@ export function Room({ ws }: RoomProps) {
   const currentTicket = roomState.currentTicket;
 
   const copyLink = () => {
-    const url = `${window.location.origin}?room=${roomId}`;
-    navigator.clipboard.writeText(url);
-    toast.success("Room link copied!");
+    navigator.clipboard.writeText(window.location.origin);
+    toast.success("Invite link copied!");
   };
 
   return (
