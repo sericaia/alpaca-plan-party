@@ -1,73 +1,105 @@
-# Welcome to your Lovable project
+# 🦙 Alpaca Planning Poker
 
-## Project info
+A real-time planning poker app with an alpaca theme. Run it locally and share with your team via ngrok.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## Quick Start
 
-## How can I edit this code?
+### Prerequisites
+- **Node.js** 18+ and **npm**
+- **ngrok** ([install here](https://ngrok.com/download))
 
-There are several ways of editing your application.
-
-**Use Lovable**
-
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+### 1. Install dependencies
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+# Install frontend dependencies
+npm install
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
+# Install server dependencies
+cd server && npm install && cd ..
+```
 
-# Step 3: Install the necessary dependencies.
-npm i
+### 2. Start the WebSocket server
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+```sh
+cd server
+npm start
+```
+
+The server runs on `ws://localhost:3001` by default.
+
+### 3. Start the frontend
+
+In a separate terminal:
+
+```sh
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+The app runs on `http://localhost:8080`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+### 4. Share with your team via ngrok
 
-**Use GitHub Codespaces**
+You need **two** ngrok tunnels — one for the frontend, one for the WebSocket server.
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+**Terminal 1 — Tunnel the frontend:**
+```sh
+ngrok http 8080
+```
 
-## What technologies are used for this project?
+**Terminal 2 — Tunnel the WebSocket server:**
+```sh
+ngrok http 3001
+```
 
-This project is built with:
+Then set the WebSocket URL for the frontend to use the ngrok tunnel. Create a `.env` file in the project root:
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+```env
+VITE_WS_URL=wss://your-ws-tunnel.ngrok-free.app
+```
 
-## How can I deploy this project?
+> Replace `your-ws-tunnel.ngrok-free.app` with the actual ngrok URL for port 3001.
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+Restart the frontend (`npm run dev`), then share the ngrok URL for port 8080 with your teammates.
 
-## Can I connect a custom domain to my Lovable project?
+### Alternative: Single ngrok tunnel with paid plan
 
-Yes, you can!
+If you have an ngrok paid plan, you can use a config file to run both tunnels:
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+```yaml
+# ngrok.yml
+tunnels:
+  frontend:
+    addr: 8080
+    proto: http
+  websocket:
+    addr: 3001
+    proto: http
+```
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+```sh
+ngrok start --all --config ngrok.yml
+```
+
+## How It Works
+
+1. **Create a room** — Enter your name and click "Create Room"
+2. **Share the link** — Copy the room link and send it to your team
+3. **Add tickets** — The host adds tickets with titles and/or Linear links
+4. **Vote** — Everyone picks a Fibonacci card (votes are secret)
+5. **Reveal** — The host clicks "Reveal Cards" to show all votes and the average
+6. **Next ticket** — Reset and move on
+
+## Features
+
+- 🃏 Fibonacci voting: 1, 2, 3, 5, 8, 13, 21 + ☕ and ?
+- 🦙 Alpaca-themed UNO-style cards
+- 👑 Host controls with claimable host transfer
+- 🔗 Linear ticket links
+- ⚡ Real-time WebSocket sync
+- 📊 Auto-calculated vote averages
+
+## Tech Stack
+
+- **Frontend:** React, TypeScript, Vite, Tailwind CSS, shadcn/ui
+- **Backend:** Node.js, ws (WebSocket library)
+- **No database** — all state is in-memory (ephemeral rooms)
