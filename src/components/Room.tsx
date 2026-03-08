@@ -42,11 +42,6 @@ export function Room({ ws }: RoomProps) {
           <span className="text-2xl">🦙</span>
           <h1 className="font-display font-bold text-lg text-foreground">Alpaca Poker</h1>
         </div>
-
-        <div className="flex items-center gap-2">
-          <code className="text-xs bg-secondary px-2 py-1 rounded font-mono text-secondary-foreground flex-1 truncate">
-            Room: {roomId}
-          </code>
           <Button variant="ghost" size="icon" className="h-7 w-7" onClick={copyLink}>
             <Copy className="w-3.5 h-3.5" />
           </Button>
