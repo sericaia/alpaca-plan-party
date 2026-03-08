@@ -86,7 +86,7 @@ export function useWebSocket() {
     }
   }, []);
 
-  const joinRoom = useCallback((roomId: string, name: string) => send({ type: "join", roomId, name }), [send]);
+  const joinRoom = useCallback((name: string) => send({ type: "join", name }), [send]);
   const vote = useCallback((value: string) => send({ type: "vote", value }), [send]);
   const reveal = useCallback(() => send({ type: "reveal" }), [send]);
   const reset = useCallback(() => send({ type: "reset" }), [send]);
