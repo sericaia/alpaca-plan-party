@@ -11,6 +11,14 @@ export default defineConfig(({ mode }) => ({
     hmr: {
       overlay: false,
     },
+    allowedHosts: ['renewed-troll-liberal.ngrok-free.app'],
+    proxy: {
+      '/ws': {
+        target: 'ws://localhost:3001',
+        ws: true,
+        rewrite: (path) => path.replace(/^\/ws/, ''),
+      },
+    },
   },
   plugins: [react(), mode === "development" && componentTagger()].filter(Boolean),
   resolve: {
