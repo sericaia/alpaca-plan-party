@@ -41,46 +41,21 @@ The app runs on `http://localhost:8080`.
 
 ### 4. Share with your team via ngrok
 
-You need **two** ngrok tunnels — one for the frontend, one for the WebSocket server.
+You only need **one** ngrok tunnel for the frontend — WebSocket traffic is automatically proxied through the Vite dev server via the `/ws` path.
 
-**Terminal 1 — Tunnel the frontend:**
 ```sh
 ngrok http 8080
 ```
 
-**Terminal 2 — Tunnel the WebSocket server:**
-```sh
-ngrok http 3001
-```
-
-Then set the WebSocket URL for the frontend to use the ngrok tunnel. Create a `.env` file in the project root:
+Then create a `.env` file in the project root so Vite allows the ngrok host:
 
 ```env
-VITE_WS_URL=wss://your-ws-tunnel.ngrok-free.app
+VITE_ALLOWED_HOST=your-tunnel-id.ngrok-free.app
 ```
 
-> Replace `your-ws-tunnel.ngrok-free.app` with the actual ngrok URL for port 3001.
+> Replace with the actual hostname from ngrok's output. Updating the `.env` file should automatically re-load the server
 
-Restart the frontend (`npm run dev`), then share the ngrok URL for port 8080 with your teammates.
-
-### Alternative: Single ngrok tunnel with paid plan
-
-If you have an ngrok paid plan, you can use a config file to run both tunnels:
-
-```yaml
-# ngrok.yml
-tunnels:
-  frontend:
-    addr: 8080
-    proto: http
-  websocket:
-    addr: 3001
-    proto: http
-```
-
-```sh
-ngrok start --all --config ngrok.yml
-```
+Share the ngrok URL with your teammates — both the app and WebSocket connections go through the same tunnel.
 
 ## How It Works
 
