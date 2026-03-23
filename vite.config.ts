@@ -11,7 +11,7 @@ export default defineConfig(({ mode }) => ({
     hmr: {
       overlay: false,
     },
-    allowedHosts: ['renewed-troll-liberal.ngrok-free.app'],
+    ...(process.env.VITE_ALLOWED_HOST ? { allowedHosts: [process.env.VITE_ALLOWED_HOST] } : {}),
     proxy: {
       '/ws': {
         target: 'ws://localhost:3001',
