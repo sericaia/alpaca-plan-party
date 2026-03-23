@@ -18,7 +18,7 @@ export function Room({ ws }: RoomProps) {
     playerId, roomState, roomId,
     hostClaimRequest, setHostClaimRequest,
     vote, reveal, reset, nextTicket,
-    selectTicket, addTicket, removeTicket,
+    selectTicket, addTicket, addTickets, removeTicket,
     claimHost, confirmHostTransfer,
   } = ws;
 
@@ -52,6 +52,7 @@ export function Room({ ws }: RoomProps) {
           currentIndex={roomState.currentTicketIndex}
           isHost={isHost}
           onAddTicket={addTicket}
+          onAddTickets={addTickets}
           onRemoveTicket={removeTicket}
           onSelectTicket={selectTicket}
         />

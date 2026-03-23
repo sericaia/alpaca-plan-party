@@ -173,6 +173,24 @@ wss.on("connection", (ws) => {
         break;
       }
 
+      case "add-tickets": {
+        if (!currentRoom || currentRoom.hostId !== playerId) return;
+        const items = msg.tickets;
+        if (!Array.isArray(items) || items.length === 0) return;
+        for (const item of items) {
+          const t = (item.title || "").trim();
+          const l = (item.link || "").trim();
+          if (!t && !l) continue;
+          currentRoom.tickets.push({
+            id: uuidv4(),
+            title: t || null,
+            link: l || null,
+          });
+        }
+        broadcast(currentRoom, getRoomState(currentRoom));
+        break;
+      }
+
       case "remove-ticket": {
         if (!currentRoom || currentRoom.hostId !== playerId) return;
         const ticketIdx = currentRoom.tickets.findIndex((t) => t.id === msg.ticketId);
