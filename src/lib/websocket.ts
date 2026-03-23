@@ -99,6 +99,7 @@ export function useWebSocket() {
   const nextTicket = useCallback(() => send({ type: "next-ticket" }), [send]);
   const selectTicket = useCallback((index: number) => send({ type: "select-ticket", index }), [send]);
   const addTicket = useCallback((title: string, link: string) => send({ type: "add-ticket", title, link }), [send]);
+  const addTickets = useCallback((tickets: { title: string; link: string }[]) => send({ type: "add-tickets", tickets }), [send]);
   const removeTicket = useCallback((ticketId: string) => send({ type: "remove-ticket", ticketId }), [send]);
   const claimHost = useCallback(() => send({ type: "claim-host" }), [send]);
   const confirmHostTransfer = useCallback((toId: string, approved: boolean) => send({ type: "confirm-host-transfer", toId, approved }), [send]);
@@ -118,6 +119,7 @@ export function useWebSocket() {
     nextTicket,
     selectTicket,
     addTicket,
+    addTickets,
     removeTicket,
     claimHost,
     confirmHostTransfer,
