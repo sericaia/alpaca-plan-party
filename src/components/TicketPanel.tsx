@@ -10,11 +10,12 @@ interface TicketPanelProps {
   currentIndex: number;
   isHost: boolean;
   onAddTicket: (title: string, link: string) => void;
+  onImportTickets: (tickets: { title: string; link: string }[]) => void;
   onRemoveTicket: (ticketId: string) => void;
   onSelectTicket: (index: number) => void;
 }
 
-export function TicketPanel({ tickets, currentIndex, isHost, onAddTicket, onRemoveTicket, onSelectTicket }: TicketPanelProps) {
+export function TicketPanel({ tickets, currentIndex, isHost, onAddTicket, onImportTickets, onRemoveTicket, onSelectTicket }: TicketPanelProps) {
   const [title, setTitle] = useState("");
   const [link, setLink] = useState("");
   const [showForm, setShowForm] = useState(false);
@@ -25,6 +26,19 @@ export function TicketPanel({ tickets, currentIndex, isHost, onAddTicket, onRemo
     setTitle("");
     setLink("");
     setShowForm(false);
+  };
+
+  const handleTitlePaste = (e: React.ClipboardEvent<HTMLInputElement>) => {
+    const pasted = e.clipboardData.getData("text");
+    const lines = pasted.split(/\r?\n|\r/).map((l) => l.trim()).filter(Boolean);
+    if (lines.length <= 1) return;
+    e.preventDefault();
+    onImportTickets(
+      lines.map((line) =>
+        /^https?:\/\//i.test(line) ? { title: line, link: line } : { title: line, link: "" }
+      )
+    );
+    setTitle("");
   };
 
   return (
@@ -41,9 +55,10 @@ export function TicketPanel({ tickets, currentIndex, isHost, onAddTicket, onRemo
       {isHost && showForm && (
         <div className="space-y-2 p-3 bg-secondary/50 rounded-lg">
           <Input
-            placeholder="Ticket title"
+            placeholder="Ticket title — paste multiple lines to bulk import"
             value={title}
             onChange={(e) => setTitle(e.target.value)}
+            onPaste={handleTitlePaste}
             className="text-sm"
           />
           <Input
